@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sessiz Alan — V1.0</title>
+  <style>
+    :root{
+      --bg:#F8FAFC; --card:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --border:#E2E8F0; --accent:#2563EB;
+      --radius:16px; --w:560px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; background:var(--bg); color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      line-height:1.6;
+    }
+    .wrap{max-width:var(--w); margin:0 auto; padding:24px 16px 40px;}
+    .top{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px;}
+    .brand{font-weight:600; font-size:14px; color:var(--muted);}
+    .back{
+      border:1px solid var(--border); background:transparent; color:var(--muted);
+      padding:10px 12px; border-radius:12px; cursor:pointer; font-size:13px;
+    }
+    .back[disabled]{opacity:.45; cursor:not-allowed}
+    .card{
+      background:var(--card); border:1px solid var(--border);
+      border-radius:var(--radius); padding:22px; box-shadow:0 1px 0 rgba(15,23,42,.02);
+    }
+    h1{font-size:30px; line-height:1.15; letter-spacing:-0.01em; margin:0 0 14px; font-weight:600;}
+    h2{font-size:18px; margin:0 0 14px; font-weight:600;}
+    p{margin:0 0 14px; color:var(--muted);}
+    .cta{
+      width:100%; border:none; background:var(--accent); color:#fff;
+      height:48px; border-radius:14px; font-weight:600; cursor:pointer;
+      font-size:15px;
+    }
+    .ghost{
+      width:100%; border:1px solid var(--border); background:transparent; color:var(--text);
+      height:48px; border-radius:14px; font-weight:600; cursor:pointer; font-size:15px;
+    }
+    .row{display:flex; gap:10px; flex-wrap:wrap;}
+    .choice{
+      width:100%; text-align:left; padding:16px 14px; border-radius:14px;
+      border:1px solid var(--border); background:#fff; cursor:pointer;
+      font-weight:600; color:var(--text);
+    }
+    .choice:hover{border-color:#cbd5e1}
+    textarea, input{
+      width:100%; border:1px solid var(--border); border-radius:14px;
+      padding:14px; font-size:15px; outline:none; background:#fff; color:var(--text);
+    }
+    textarea{min-height:140px; resize:vertical}
+    .tiny{font-size:13px; color:var(--muted); margin-top:14px;}
+    .divider{height:1px; background:var(--border); margin:18px 0;}
+    .tag{display:inline-block; font-size:12px; color:var(--muted); border:1px solid var(--border); padding:6px 10px; border-radius:999px;}
+    .hide{display:none}
+    .fade{animation:fade .18s ease-out}
+    @keyframes fade { from {opacity:.4; transform:translateY(4px)} to {opacity:1; transform:translateY(0)} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">Sessiz Alan</div>
+      <button id="backBtn" class="back" disabled>Geri</button>
+    </div>
+
+    <!-- SCREEN: HOME -->
+    <section id="s-home" class="card fade">
+      <h1>Endişen geçmek zorunda değil. Ama seni yönetmek zorunda da değil.</h1>
+      <p>Bu bir terapi değil. Kimse seni analiz etmiyor. Burada sadece zihnini biraz hafifletiyoruz.</p>
+      <button class="cta" id="goToGuide">Şimdi nereden başlayacağımızı bulalım</button>
+      <div class="tiny">Yazdıkların kaydedilmez.</div>
+    </section>
+
+    <!-- SCREEN: GUIDE -->
+    <section id="s-guide" class="card hide fade">
+      <h2>Şu an seni en çok zorlayan hangisi?</h2>
+      <div class="row">
+        <button class="choice" data-tool="noise">Kafam çok dolu</button>
+        <button class="choice" data-tool="future">Gelecek beni korkutuyor</button>
+        <button class="choice" data-tool="daily">Günlük olarak çok yoruldum</button>
+      </div>
+      <div class="tiny">Tamam. Buradan başlayalım.</div>
+    </section>
+
+    <!-- SCREEN: TOOL — NOISE -->
+    <section id="s-noise" class="card hide fade">
+      <div class="tag">60 sn</div>
+      <h2 style="margin-top:12px;">Sadece aklından geçenleri yaz.</h2>
+      <p>Doğru yazmaya çalışma. Kısa da olabilir.</p>
+      <textarea id="noiseInput" placeholder="Şu an zihnimde..."></textarea>
+      <div style="height:14px;"></div>
+      <button class="cta" id="noiseNext">Devam</button>
+      <div class="tiny">Bunu şimdi yapmak zorunda değilsin.</div>
+    </section>
+
+    <!-- SCREEN: TOOL — FUTURE -->
+    <section id="s-future" class="card hide fade">
+      <div class="tag">1 cümle</div>
+      <h2 style="margin-top:12px;">Aklına takılan geleceği yaz.</h2>
+      <p>Tek cümle yeter.</p>
+      <input id="futureInput" placeholder="Örneğin: İşimi kaybedersem..." />
+      <div style="height:14px;"></div>
+      <button class="cta" id="futureNext">Devam</button>
+      <div class="tiny">Devam etmek zorunda değilsin.</div>
+    </section>
+
+    <!-- SCREEN: TOOL — DAILY -->
+    <section id="s-daily" class="card hide fade">
+      <div class="tag">60–90 sn</div>
+      <h2 style="margin-top:12px;">Bugün için küçük bir alan açalım.</h2>
+      <p><strong>Görev:</strong> Bugün kaçmak istediğin duyguyu fark ettiğin anı hatırla. Nerede hissettiğini fark et ve 60 saniye orada kal.</p>
+      <div style="height:14px;"></div>
+      <button class="cta" id="dailyNext">Bugün bu kadar</button>
+      <div class="tiny">Bu bir performans değil.</div>
+    </section>
+
+    <!-- SCREEN: REFLECTION -->
+    <section id="s-reflect" class="card hide fade">
+      <h2>Şu an zihnin biraz daha net. Sorunlar gitmedi ama hepsi aynı anda omzunda değil.</h2>
+      <p>İstersen burada durabilirsin.</p>
+
+      <div class="divider"></div>
+
+      <button class="ghost" id="tryAnother">Yeni bir şey dene</button>
+      <div style="height:10px;"></div>
+      <button class="cta" id="close">Çık</button>
+
+      <div class="tiny" style="margin-top:14px;">Buraya dönmen gerekirse, kapı açık.</div>
+    </section>
+
+  </div>
+
+  <script>
+    const screens = ["home","guide","noise","future","daily","reflect"];
+    const el = (id) => document.getElementById(id);
+    const state = { stack: ["home"], tool:null };
+
+    function show(name){
+      screens.forEach(s => el("s-"+s).classList.add("hide"));
+      el("s-"+name).classList.remove("hide");
+      el("backBtn").disabled = state.stack.length <= 1;
+      // add subtle fade
+      el("s-"+name).classList.remove("fade");
+      void el("s-"+name).offsetWidth;
+      el("s-"+name).classList.add("fade");
+    }
+
+    function push(name){
+      state.stack.push(name);
+      show(name);
+    }
+
+    function pop(){
+      if(state.stack.length <= 1) return;
+      state.stack.pop();
+      show(state.stack[state.stack.length-1]);
+    }
+
+    el("backBtn").addEventListener("click", pop);
+
+    el("goToGuide").addEventListener("click", () => push("guide"));
+
+    document.querySelectorAll("[data-tool]").forEach(btn=>{
+      btn.addEventListener("click", () => {
+        const tool = btn.getAttribute("data-tool");
+        state.tool = tool;
+        if(tool==="noise") push("noise");
+        if(tool==="future") push("future");
+        if(tool==="daily") push("daily");
+      });
+    });
+
+    // Tool actions
+    el("noiseNext").addEventListener("click", ()=> push("reflect"));
+    el("futureNext").addEventListener("click", ()=> push("reflect"));
+    el("dailyNext").addEventListener("click", ()=> push("reflect"));
+
+    // Reflection actions
+    el("tryAnother").addEventListener("click", ()=>{
+      // go back to guide, reset stack to keep it simple
+      state.stack = ["home","guide"];
+      show("guide");
+    });
+
+    el("close").addEventListener("click", ()=>{
+      // gentle reset
+      state.stack = ["home"];
+      show("home");
+    });
+
+    // initial
+    show("home");
+  </script>
+</body>
+</html>
