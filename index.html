@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sessiz Alan — V1.1</title>
+  <style>
+    :root{
+      --bg:#F8FAFC; --card:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --border:#E2E8F0; --accent:#2563EB;
+      --radius:16px; --w:560px;
+      --softAccent: rgba(37, 99, 235, .28);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; background:var(--bg); color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      line-height:1.65;
+    }
+    .wrap{max-width:var(--w); margin:0 auto; padding:24px 16px 44px;}
+    .top{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px;}
+    .brand{font-weight:600; font-size:14px; color:var(--muted);}
+    .back{
+      border:1px solid var(--border); background:transparent; color:var(--muted);
+      padding:10px 12px; border-radius:12px; cursor:pointer; font-size:13px;
+    }
+    .back[disabled]{opacity:.45; cursor:not-allowed}
+    .card{
+      background:var(--card); border:1px solid var(--border);
+      border-radius:var(--radius); padding:22px; box-shadow:0 1px 0 rgba(15,23,42,.02);
+    }
+    h1{font-size:30px; line-height:1.15; letter-spacing:-0.01em; margin:0 0 14px; font-weight:600;}
+    h2{font-size:18px; margin:0 0 14px; font-weight:600;}
+    p{margin:0 0 14px; color:var(--muted);}
+    .cta{
+      width:100%; border:none; background:var(--accent); color:#fff;
+      height:48px; border-radius:14px; font-weight:600; cursor:pointer;
+      font-size:15px;
+    }
+    .ghost{
+      width:100%; border:1px solid var(--border); background:transparent; color:var(--text);
+      height:48px; border-radius:14px; font-weight:600; cursor:pointer; font-size:15px;
+    }
+    .choice{
+      width:100%; text-align:left; padding:16px 14px; border-radius:14px;
+      border:1px solid var(--border); background:#fff; cursor:pointer;
+      font-weight:600; color:var(--text);
+    }
+    .choice:hover{border-color:#cbd5e1}
+    textarea, input{
+      width:100%; border:1px solid var(--border); border-radius:14px;
+      padding:14px; font-size:15px; outline:none; background:#fff; color:var(--text);
+    }
+    textarea{min-height:140px; resize:vertical}
+    .tiny{font-size:13px; color:var(--muted); margin-top:14px;}
+    .divider{height:1px; background:var(--border); margin:18px 0;}
+    .tag{display:inline-block; font-size:12px; color:var(--muted); border:1px solid var(--border); padding:6px 10px; border-radius:999px;}
+    .hide{display:none}
+    .fade{animation:fade .18s ease-out}
+    @keyframes fade { from {opacity:.4; transform:translateY(4px)} to {opacity:1; transform:translateY(0)} }
+
+    /* V1.1 Payment UI */
+    .payShell{padding:22px;}
+    .payTitle{font-size:18px; font-weight:600; margin:0 0 10px;}
+    .paySub{margin:0 0 14px;}
+    .payHint{font-size:13px; color:var(--muted); margin:0 0 18px;}
+    .payCard{
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+      background:#fff;
+    }
+    .payCard.primary{
+      border-color: var(--softAccent);
+    }
+    .pill{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid var(--border);
+      color:var(--muted);
+      margin-bottom:10px;
+      background:#fff;
+    }
+    .payCardTitle{font-weight:700; margin:0 0 6px; font-size:16px;}
+    .payCardDesc{margin:0 0 12px; color:var(--muted); font-size:14px; line-height:1.55;}
+    .priceLine{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:12px; border:1px solid var(--border); border-radius:14px; background:#fff;
+      margin:0 0 12px;
+    }
+    .priceLabel{font-size:13px; color:var(--muted);}
+    .priceValue{font-weight:700; color:var(--text);}
+    .mutedCenter{font-size:13px; color:var(--muted); text-align:center; margin-top:10px;}
+    .loader{
+      display:flex; align-items:center; justify-content:center;
+      height:48px; border-radius:14px;
+      border:1px solid var(--border); color:var(--muted); background:#fff;
+      font-weight:600; font-size:14px;
+    }
+    .errorBox{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px 14px;
+      background:#fff;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">Sessiz Alan</div>
+      <button id="backBtn" class="back" disabled>Geri</button>
+    </div>
+
+    <!-- HOME -->
+    <section id="s-home" class="card fade">
+      <h1>Endişen geçmek zorunda değil. Ama seni yönetmek zorunda da değil.</h1>
+      <p>Bu bir terapi değil. Kimse seni analiz etmiyor. Burada sadece zihnini biraz hafifletiyoruz.</p>
+      <button class="cta" id="goToGuide">Şimdi nereden başlayacağımızı bulalım</button>
+      <div class="tiny">Yazdıkların kaydedilmez.</div>
+    </section>
+
+    <!-- GUIDE -->
+    <section id="s-guide" class="card hide fade">
+      <h2>Şu an seni en çok zorlayan hangisi?</h2>
+      <button class="choice" data-tool="noise">Kafam çok dolu</button>
+      <div style="height:10px"></div>
+      <button class="choice" data-tool="future">Gelecek beni korkutuyor</button>
+      <div style="height:10px"></div>
+      <button class="choice" data-tool="daily">Günlük olarak çok yoruldum</button>
+      <div class="tiny">Tamam. Buradan başlayalım.</div>
+    </section>
+
+    <!-- TOOL: NOISE -->
+    <section id="s-noise" class="card hide fade">
+      <div class="tag">60 sn</div>
+      <h2 style="margin-top:12px;">Sadece aklından geçenleri yaz.</h2>
+      <p>Doğru yazmaya çalışma. Kısa da olabilir.</p>
+      <textarea id="noiseInput" placeholder="Şu an zihnimde..."></textarea>
+      <div style="height:14px;"></div>
+      <button class="cta" id="noiseNext">Devam</button>
+      <div class="tiny">Bunu şimdi yapmak zorunda değilsin.</div>
+    </section>
+
+    <!-- TOOL: FUTURE -->
+    <section id="s-future" class="card hide fade">
+      <div class="tag">1 cümle</div>
+      <h2 style="margin-top:12px;">Aklına takılan geleceği yaz.</h2>
+      <p>Tek cümle yeter.</p>
+      <input id="futureInput" placeholder="Örneğin: İşimi kaybedersem..." />
+      <div style="height:14px;"></div>
+      <button class="cta" id="futureNext">Devam</button>
+      <div class="tiny">Devam etmek zorunda değilsin.</div>
+    </section>
+
+    <!-- TOOL: DAILY -->
+    <section id="s-daily" class="card hide fade">
+      <div class="tag">60–90 sn</div>
+      <h2 style="margin-top:12px;">Bugün için küçük bir alan açalım.</h2>
+      <p><strong>Görev:</strong> Bugün kaçmak istediğin duyguyu fark ettiğin anı hatırla. Nerede hissettiğini fark et ve 60 saniye orada kal.</p>
+      <div style="height:14px;"></div>
+      <button class="cta" id="dailyNext">Bugün bu kadar</button>
+      <div class="tiny">Bu bir performans değil.</div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section id="s-reflect" class="card hide fade">
+      <h2>Şu an zihnin biraz daha net. Sorunlar gitmedi ama hepsi aynı anda omzunda değil.</h2>
+      <p>İstersen burada durabilirsin.</p>
+
+      <div class="divider"></div>
+
+      <button class="cta" id="goStay">Devam etmek istiyorum</button>
+      <div style="height:10px;"></div>
+      <button class="ghost" id="tryAnother">Yeni bir şey dene</button>
+
+      <div class="tiny" style="margin-top:14px;">Buraya dönmen gerekirse, kapı açık.</div>
+    </section>
+
+    <!-- V1.1: STAY AREA (PAY) -->
+    <section id="s-stay" class="card hide fade">
+      <div class="payShell">
+        <div class="payTitle">Burada biraz daha kalabilirsin.</div>
+        <p class="paySub">Bu netlik kendiliğinden dağılma eğilimindedir. İstersen bunu biraz daha sabitleyebiliriz.</p>
+        <p class="payHint">Devam etmek zorunda değilsin.</p>
+
+        <!-- Default 29 TL card -->
+        <div class="payCard primary" id="card29">
+          <div class="pill">Varsayılan</div>
+          <div class="payCardTitle">Biraz daha kalmak</div>
+          <div class="payCardDesc">Bu alan, zihninin tekrar dağılmaması için açılır. Herhangi bir taahhüt içermez.</div>
+
+          <div class="priceLine">
+            <div class="priceLabel">Alan açma bedeli</div>
+            <div class="priceValue">29 TL</div>
+          </div>
+
+          <button class="cta" id="pay29">Biraz daha kalmak istiyorum</button>
+          <div class="mutedCenter">İstediğin zaman durabilirsin.</div>
+        </div>
+
+        <!-- Optional 59 TL card (hidden by rule) -->
+        <div style="height:12px;"></div>
+        <div class="payCard hide" id="card59">
+          <div class="pill">Daha derin</div>
+          <div class="payCardTitle">Biraz daha sağlamlaştırmak</div>
+          <div class="payCardDesc">Bu alanı birkaç gün boyunca korumak isteyenler için.</div>
+
+          <div class="priceLine">
+            <div class="priceLabel">Alan açma bedeli</div>
+            <div class="priceValue">59 TL</div>
+          </div>
+
+          <button class="ghost" id="pay59">Burada devam et</button>
+          <div class="mutedCenter">İstediğin zaman durabilirsin.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="ghost" id="stayExit">Şimdilik burada duracağım</button>
+        <div class="tiny">Bu bir masraf değil. Zihinsel hasar kontrolü.</div>
+      </div>
+    </section>
+
+    <!-- PAYMENT: LOADING -->
+    <section id="s-loading" class="card hide fade">
+      <h2>Biraz bekleyelim.</h2>
+      <div class="loader">İşleniyor…</div>
+      <div class="tiny">İstersen sekmeyi kapatabilirsin.</div>
+    </section>
+
+    <!-- PAYMENT: ERROR -->
+    <section id="s-error" class="card hide fade">
+      <h2>Şu an olmadı.</h2>
+      <div class="errorBox">Daha sonra tekrar deneyebilirsin.</div>
+      <div style="height:12px;"></div>
+      <button class="ghost" id="errBack">Geri dön</button>
+    </section>
+
+    <!-- PAYMENT: SUCCESS -->
+    <section id="s-success" class="card hide fade">
+      <h2>Tamam. Buradayız.</h2>
+      <p>Bu alan senin. Bugünlük bu kadar da yeterli.</p>
+      <button class="cta" id="stayHere">Bugün burada kal</button>
+      <div style="height:10px;"></div>
+      <button class="ghost" id="silentExit">Sessizce çık</button>
+    </section>
+
+  </div>
+
+  <script>
+    const screens = ["home","guide","noise","future","daily","reflect","stay","loading","error","success"];
+    const el = (id) => document.getElementById(id);
+
+    // Minimal state
+    const state = {
+      stack: ["home"],
+      tool: null,
+      visits: 0,
+      stayViewedAt: 0,
+    };
+
+    // Visits (for “59 TL hidden rule”)
+    (function initVisits(){
+      const k = "sa_visits";
+      const prev = parseInt(localStorage.getItem(k) || "0", 10);
+      const next = prev + 1;
+      localStorage.setItem(k, String(next));
+      state.visits = next;
+    })();
+
+    function show(name){
+      screens.forEach(s => el("s-"+s).classList.add("hide"));
+      el("s-"+name).classList.remove("hide");
+      el("backBtn").disabled = state.stack.length <= 1 || name === "stay"; // back passive on payment context
+      el("s-"+name).classList.remove("fade");
+      void el("s-"+name).offsetWidth;
+      el("s-"+name).classList.add("fade");
+    }
+
+    function push(name){
+      state.stack.push(name);
+      show(name);
+    }
+
+    function pop(){
+      const current = state.stack[state.stack.length-1];
+      if(state.stack.length <= 1) return;
+      if(current === "stay") return; // passive
+      state.stack.pop();
+      show(state.stack[state.stack.length-1]);
+    }
+
+    el("backBtn").addEventListener("click", pop);
+
+    // HOME -> GUIDE
+    el("goToGuide").addEventListener("click", () => push("guide"));
+
+    // GUIDE -> tool
+    document.querySelectorAll("[data-tool]").forEach(btn=>{
+      btn.addEventListener("click", () => {
+        const tool = btn.getAttribute("data-tool");
+        state.tool = tool;
+        if(tool==="noise") push("noise");
+        if(tool==="future") push("future");
+        if(tool==="daily") push("daily");
+      });
+    });
+
+    // Tools -> reflection
+    el("noiseNext").addEventListener("click", ()=> push("reflect"));
+    el("futureNext").addEventListener("click", ()=> push("reflect"));
+    el("dailyNext").addEventListener("click", ()=> push("reflect"));
+
+    // Reflection actions
+    el("tryAnother").addEventListener("click", ()=>{
+      state.stack = ["home","guide"];
+      show("guide");
+    });
+
+    // Reflection -> Stay area (V1.1)
+    el("goStay").addEventListener("click", ()=>{
+      push("stay");
+      state.stayViewedAt = Date.now();
+
+      // Show 59 TL card ONLY when:
+      // - user has visited site at least twice
+      // - and they stay on this screen >= 10s (simulated via timer)
+      const card59 = el("card59");
+      card59.classList.add("hide");
+
+      if(state.visits >= 2){
+        setTimeout(() => {
+          // If still on stay screen after 10s, reveal
+          const current = state.stack[state.stack.length-1];
+          if(current === "stay"){
+            card59.classList.remove("hide");
+          }
+        }, 10000);
+      }
+    });
+
+    // Stay exit (no pressure)
+    el("stayExit").addEventListener("click", ()=>{
+      // Gentle reset to home
+      state.stack = ["home"];
+      show("home");
+    });
+
+    // Payment placeholders
+    async function startPayment(amountTL){
+      // UI: go loading
+      push("loading");
+
+      // Here you will integrate Stripe/iyzico.
+      // For now, simulate:
+      await new Promise(r => setTimeout(r, 900));
+
+      // Simulate success 80% / error 20% (remove in production)
+      if(Math.random() < 0.8){
+        // Mark paid (optional)
+        localStorage.setItem("sa_paid_last", String(amountTL));
+        state.stack = ["home","success"]; // ensure clean stack; payment is a fork
+        show("success");
+      } else {
+        state.stack = ["home","error"];
+        show("error");
+      }
+    }
+
+    el("pay29").addEventListener("click", ()=> startPayment(29));
+    el("pay59").addEventListener("click", ()=> startPayment(59));
+
+    // Error back
+    el("errBack").addEventListener("click", ()=>{
+      // Back to reflect (not directly to stay)
+      state.stack = ["home","reflect"];
+      show("reflect");
+    });
+
+    // Success actions
+    el("stayHere").addEventListener("click", ()=>{
+      // Stay quietly: return to guide for another tool, but without pressure
+      state.stack = ["home","guide"];
+      show("guide");
+    });
+
+    el("silentExit").addEventListener("click", ()=>{
+      state.stack = ["home"];
+      show("home");
+    });
+
+    // Initial
+    show("home");
+  </script>
+</body>
+</html>
